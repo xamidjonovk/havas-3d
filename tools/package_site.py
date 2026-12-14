@@ -22,8 +22,11 @@ assets = [
     "speech/clips/partial.mp3", "speech/clips/stop.mp3",
 ]
 bundle = subprocess.check_output([
-    "node", "node_modules/esbuild/bin/esbuild", str(site / "assistant.mjs"),
-    "--bundle", "--minify", "--format=esm", "--target=es2022"
+    "node", "-e",
+    "process.stdout.write(require('esbuild').buildSync({"
+    "entryPoints: [process.argv[1]], bundle: true, minify: true, write: false,"
+    "format: 'esm', target: 'es2022'}).outputFiles[0].contents)",
+    str(site / "assistant.mjs"),
 ], cwd=tools)
 if any(marker in bundle for marker in [b"tts-worker", b"/tts/", b"sourceMappingURL"]):
     raise ValueError("Unexpected code in browser bundle")

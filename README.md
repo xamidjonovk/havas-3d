@@ -6,13 +6,11 @@ Havas brendi bilan tayyorlangan virtual do‘kon demosi. Yuklanishi bilan do‘k
 
 ## Ishga tushirish
 
-Python 3 o‘rnatilgan bo‘lsa, shu katalogda PowerShell ochib quyidagi buyruqni bajaring.
+1. [ZIP faylni yuklab olib](https://github.com/xamidjonovk/havas-3d/archive/refs/heads/main.zip), arxivni oching yoki `git clone https://github.com/xamidjonovk/havas-3d.git` buyrug‘ini ishlating.
+2. Python 3.10 yoki yangirog‘ini o‘rnating. Windows’da loyiha papkasidagi `start.cmd` faylini ishga tushiring yoki terminalda `py -3 tools/serve.py` yozing. macOS va Linux’da loyiha papkasidan `python3 tools/serve.py` buyrug‘ini bajaring.
+3. Chrome yoki Edge’da [mahalliy do‘konni](http://127.0.0.1:8765/) oching. 3D sahna uchun WebGPU va apparat tezlashuvi kerak. Mikrofon orqali xarid qilmoqchi bo‘lsangiz, brauzerda mikrofonga ruxsat bering.
 
-```powershell
-python -m http.server 8765 --bind 127.0.0.1
-```
-
-Chrome yoki Edge brauzerida http://127.0.0.1:8765/ manzilini oching. 3D uchun apparat tezlashuvi va WebGPU yoqilgan bo‘lsin. Serverni to‘xtatish uchun terminalda `Ctrl+C` bosing. Mikrofon uchun shu mahalliy manzildan yoki HTTPS orqali kiring. HTML faylni ikki marta bosib ochish yetarli emas.
+Repozitoriyda 3D sahna, nutqni tanish modeli va tayyor MP3 javoblar bor. Mahalliy foydalanish uchun Node.js, API kaliti yoki alohida model yuklash talab qilinmaydi. Server terminalda `Ctrl+C` bilan to‘xtatiladi. Agar 8765-port band bo‘lsa, ishga tushirish buyrug‘iga `--port 8766` qo‘shing va [8766-portdagi manzilni](http://127.0.0.1:8766/) oching. Mikrofon mahalliy manzil yoki HTTPS orqali ishlaydi.
 
 Do‘konga kirib, W, A, S, D tugmalari bilan yuring. Atrofga qarash uchun sahnani sichqoncha yoki barmoq bilan suring. Mahsulotni katalogdan topib, savatga qo‘shing. Havas savati va til sozlamalari shu brauzerda avvalgi brenddan alohida saqlanadi. Katalogdagi mahsulotlar va narxlar namuna uchun berilgan.
 
@@ -49,9 +47,16 @@ Nutqni tanish uchun TinyASR brauzerda ishlaydi. Litsenziya `speech/LICENSE-tinya
 
 ## Sayt uchun paket
 
-[Cloudflare Pages sayti](https://havas-3d-f3v.pages.dev/) uchun loyiha ildizida `npm --prefix tools ci` va `python tools/package_site.py --pages` buyruqlarini bajaring. `dist/Havas-3D-pages.zip` arxivini `havas-3d` loyihasiga Direct Upload orqali yuklang. Cloudflare 22 ta faylni qabul qilganini tekshiring. Paket nutq modelini 25 MiB dan kichik qismlarga bo‘ladi, qismlarga mazmuniga qarab nom beradi va brauzerda ularni qayta yig‘adi.
+Cloudflare Pages uchun [tayyor paketni GitHub Releases’dan](https://github.com/xamidjonovk/havas-3d/releases/latest) olib, o‘z Pages loyihangizga Direct Upload orqali yuklang. Paket nutq modelini 25 MiB dan kichik qismlarga bo‘ladi va brauzerda ularni qayta yig‘adi.
 
-`python tools/package_site.py` buyrug‘i `dist/Havas-3D-local-STT.zip` arxivini yaratadi. Jamlanma va lokal demo repozitoriydagi tayyor MP3 fayllardan foydalanadi. Yangi audio tayyorlash uchun alohida mahalliy `havas-voice-tools` papkasi, Gapiring modeli, FFmpeg va Chromium kerak.
+Paketni o‘zingiz yig‘ish uchun Python 3.10+ va Node.js 22+ bilan loyiha ildizida quyidagilarni bajaring. macOS va Linux’da `python` o‘rniga `python3`, Windows’da kerak bo‘lsa `py -3` yozing.
+
+```sh
+npm --prefix tools ci
+python tools/package_site.py --pages
+```
+
+Tayyor fayl `dist/Havas-3D-pages.zip` manzilida bo‘ladi. `--pages` parametrini olib tashlasangiz, model bitta faylda qoladi va `dist/Havas-3D-local-STT.zip` arxivi yaratiladi. Yangi audio tayyorlash uchun alohida mahalliy `havas-voice-tools` papkasi, Gapiring modeli, FFmpeg va Chromium kerak.
 
 Netlify uchun faqat yangi ZIP ichidagi fayllarni sayt ildiziga joylang. `_headers` boshqa domenlarda sahifani iframe orqali ochishni va resurslarni bevosita ulashni cheklaydi. Mahalliy Python HTTP server bu sarlavhalarni qo‘llamaydi. Avvalgi `Havas-3D.zip`, butun loyiha va `havas-voice-tools` katalogini hostingga yubormang.
 
