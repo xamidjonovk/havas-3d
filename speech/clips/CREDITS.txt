@@ -1,0 +1,4 @@
+Gapiring by Gapi (https://gapi.uz), an adaptation of Kyutai Pocket TTS (https://huggingface.co/kyutai/pocket-tts), CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+The Uzbek assistant responses were synthesized locally with the f1 voice and encoded as MP3.

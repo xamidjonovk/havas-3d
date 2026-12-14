@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="uz">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Havas · Nutq sinovi</title>
+<style>
+body{max-width:35rem;margin:12vh auto;padding:1rem;color:#193c16;background:#f7f7ee;font:1rem/1.5 system-ui}
+button{padding:.8rem 1.5rem;border:0;border-radius:.7rem;background:#fadf00;color:inherit;font:bold 1rem system-ui;cursor:pointer}
+button:disabled{opacity:.5}
+button{margin:0 .3rem .5rem 0}
+#demo{background:#356c2d;color:white}
+a{color:#356c2d}
+</style>
+<a href="./">← Havas 3D</a>
+<h1>Nutq sinovi</h1>
+<p>Gapiring ovozini TinyASR tinglaydi. Mikrofon ishlatilmaydi.</p>
+<p>«Ikkita non va bir kilo olma.»</p>
+<button id="test">Ovozli sinov</button>
+<button id="pause">Pauzali sinov</button>
+<button id="demo">Yordamchini eshitish</button>
+<p role="status"></p>
+<script type="module">
+import {Voice} from './speech.mjs';
+const buttons=document.querySelectorAll('button');
+function busy(value){for(const b of buttons)b.disabled=value}
+const status=document.querySelector('[role=status]');
+const voice=new Voice();
+document.getElementById('demo').onclick=async()=>{
+  busy(true);
+  const done=message=>{status.textContent=message;busy(false)};
+  status.textContent='Ovoz tayyorlanmoqda…';
+  try{
+    await voice.activate();
+    voice.speak('start',()=>done('Ovoz yuklanmadi.'),voice.ctx.destination,()=>done('Ovozli javob tugadi.'));
+  }catch{done('Ovoz yuklanmadi.')}
+};
+document.getElementById('test').onclick=()=>test(false);
+document.getElementById('pause').onclick=()=>test(true);
+async function test(paused){
+  const controller=new AbortController();
+  busy(true);
+  let gap;
+  status.textContent='Nutq modeli yuklanmoqda…';
+  try{
+    await voice.activate();
+    const target=voice.ctx.createMediaStreamDestination();
+    const text=await voice.listen({
+      signal:controller.signal,
+      streamFactory:()=>target.stream,
+      ready(){
+        status.textContent='Tinglayapman…';
+        const fail=()=>controller.abort();
+        if(!paused)voice.speak('test-order',fail,target);
+        else voice.speak('test-bread',fail,target,()=>{
+          gap=setTimeout(()=>voice.speak('test-apple',fail,target),1500);
+        });
+      },
+      partial:s=>status.textContent=s,
+      finishing:()=>status.textContent='Tekshiryapman…'
+    });
+    status.textContent=text?'Tanilgan matn — '+text:'Ovoz aniqlanmadi.';
+  }catch{
+    status.textContent='Sinovda xato yuz berdi. Mahalliy server va model fayllarini tekshiring.';
+  }finally{
+    clearTimeout(gap);
+    voice.silence();busy(false);
+  }
+};
+</script>
+</html>

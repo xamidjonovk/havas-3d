@@ -1,0 +1,53 @@
+.hv-buttons{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:auto}
+.hud .hv-mic{background:#fadf00;color:#184b23;cursor:pointer}
+.hud .hv-mic:hover,.hud .hv-mic:focus-visible{background:#fff08a}
+.hv-mic kbd{position:absolute;bottom:-6px;right:-4px;font:bold 11px Circe,sans-serif;background:white;padding:1px 5px;border-radius:5px;color:#234f20}
+.hud .hv-mic.recording{background:#356c2d;color:white;box-shadow:0 0 0 3px #fadf00}
+.hud button.hv-type{display:grid;place-items:center;background:#233323eb;color:white;padding:4px 10px;border-radius:9px;box-shadow:0 1px 4px #0004}
+.hv-busy .hud .free,.hv-busy .hud .card,.hv-busy .hud .near{display:none}
+#havas-ai[hidden],#havas-ai [hidden]{display:none!important}
+#havas-ai{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));width:min(400px,calc(100% - 24px));box-sizing:border-box;background:#fffdf8;border:1px solid #dedbcc;color:#182416;border-radius:19px;box-shadow:0 10px 32px #1d170a4a;padding:14px 16px;font:16px/1.25 Circe,system-ui,sans-serif;max-height:72dvh;overflow:auto;overscroll-behavior:contain}
+#havas-ai header,#havas-ai footer,#preview>div,#summary>div{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#havas-ai header{color:#285922;font-family:Montserrat,Circe,sans-serif;font-weight:800;font-size:16px}
+#havas-ai header strong{flex:auto}
+#havas-ai button{border:none;border-radius:12px;background:#e7efdf;color:#214d1a;cursor:pointer;font:700 15px/1.2 Circe,sans-serif;padding:10px 12px;min-height:36px}
+#havas-ai button:hover{filter:brightness(.94)}
+#havas-ai header button{font-size:13px;padding:5px 8px;min-height:28px}
+#havas-ai #dismiss{font-size:24px;line-height:20px;background:transparent}
+#havas-ai footer{margin-top:12px}
+#havas-ai footer button:last-child{background:#356c2d;color:#fff;flex:1}
+#havas-ai button:disabled{opacity:.5;cursor:default}
+#havas-ai p{margin:8px 0;overflow-wrap:anywhere}
+#havas-ai #warning{color:#845004;font-size:14px}
+#havas-ai #warning:empty{display:none}
+#havas-ai input{font:16px Circe,sans-serif;padding:11px;border:1px solid #9aab90;border-radius:10px;width:100%;box-sizing:border-box;background:#fff;color:#162417;user-select:text}
+#havas-ai input:focus{outline:2px solid #578146}
+#havas-ai .hv-options{display:flex;justify-content:space-between;align-items:center;margin-top:9px;color:#31572a;font-size:14px}
+#havas-ai .hv-options label{display:flex;align-items:center;gap:7px;cursor:pointer}
+#havas-ai #manual{width:16px;height:16px;margin:0;padding:0;accent-color:#356c2d;cursor:pointer}
+#havas-ai meter{width:32%;height:14px;accent-color:#356c2d}
+#preview,#summary{max-height:24dvh;overflow:auto}
+#preview>div,#summary>div{border-bottom:1px solid #e4e6da;padding:7px 0}
+#preview b,#summary b{color:#285922;white-space:nowrap}
+#havas-ai progress{width:100%;height:9px;accent-color:#356c2d}
+#running{font-weight:700;color:#356c2d}
+.hud button.hv-type{margin-top:7px;min-height:32px}
+#havas-ai[data-mode="run"]{padding:10px 13px}
+#havas-ai[data-mode="run"] header{font-size:14px}
+#havas-ai[data-mode="run"] #status{margin:5px 0 2px}
+#havas-ai #run{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px}
+#havas-ai #run footer{grid-column:1/-1;margin-top:2px}
+#havas-ai #run button{padding:7px 12px}
+#running{font-size:14px}
+@media(min-width:800px){#havas-ai[data-mode="run"]{width:300px;left:auto;right:16px;transform:none}}
+@media(pointer:coarse){.hv-mic kbd{display:none}}
+.hv-busy .hud button.hv-type{display:none}
+@media(max-width:650px){
+  #havas-ai[data-mode="run"]{bottom:max(8px,env(safe-area-inset-bottom));padding:8px 12px}
+  #havas-ai[data-mode="run"] header{float:right;margin-left:6px}
+  #havas-ai[data-mode="run"] strong{display:none}
+  #havas-ai[data-mode="run"] #status{font-weight:bold;min-height:23px}
+  #havas-ai #run{clear:both;row-gap:2px}
+}
+@media(max-width:380px){.hud .hv-mic{width:39px}.hud .hud-btns{gap:4px}.hv-buttons{max-width:40px}}
+@media(max-height:480px) and (min-width:650px){#havas-ai{width:326px;left:auto;right:12px;transform:none;bottom:10px}}
